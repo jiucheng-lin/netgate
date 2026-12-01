@@ -563,6 +563,18 @@ $('teleSave').onclick = function(){
   });
 };
 
+// ---- Universal dialog close: click backdrop or press ESC ----
+document.querySelectorAll('.overlay').forEach(function(ov){
+  ov.addEventListener('click', function(e){
+    if (e.target === ov) ov.classList.remove('show');
+  });
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.overlay.show').forEach(function(ov){ ov.classList.remove('show'); });
+  }
+});
+
 // Telemetry stays OFF by default. Users can opt in any time from Settings.
 refreshAll();
 </script>
